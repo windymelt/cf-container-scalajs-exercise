@@ -1,0 +1,20 @@
+name = "cf-container-scalajs-exercise"
+main = "src/index.ts"
+compatibility_date = "2025-06-19"
+
+[[containers]]
+class_name = "ScalaCompilerContainer"
+image = "./Dockerfile"
+max_instances = 3
+instance_type = "standard-1"
+
+[[durable_objects.bindings]]
+name = "SCALA_COMPILER"
+class_name = "ScalaCompilerContainer"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ScalaCompilerContainer"]
+
+[[worker_loaders]]
+binding = "LOADER"
